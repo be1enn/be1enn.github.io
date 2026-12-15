@@ -1,0 +1,125 @@
+---
+import { profile } from "../content";
+import { media } from "../collection";
+import Arrow from "./Arrow.astro";
+const scenes = [
+  [
+    "p51",
+    "La pregunta",
+    "¿Cómo llegó la materia a preguntarse por su propia existencia?",
+    "Belén observa la ciudad iluminada desde una terraza.",
+  ],
+  [
+    "retrato",
+    "La mirada",
+    "Entre los libros de física todavía guardo historias a medio escribir.",
+    "Retrato de Belén junto a una estantería.",
+  ],
+  [
+    "p52",
+    "La luz",
+    "A veces una imagen dice lo que todavía no sé poner en palabras.",
+    "Un rayo de luz cruza el rostro de Belén.",
+  ],
+];
+---
+
+<section id="ana">
+  <div class="notes">
+    <small>
+      Epílogo <u></u> Convergencia
+    </small>
+    <h2>
+      BELÉN <em>RENGIFO</em>
+    </h2>
+    <p>
+      Estudio Física, diseño identidades visuales y doy tutorías de ciencias.
+      También escribo.
+    </p>
+    <p class="lead">El cosmos es una obra de arte en sí mismo.</p>
+    <div class="endLinks">
+      <button class="line" data-open="portraits">
+        Mi historia ↗
+      </button>
+      <button class="line" data-open="credits">
+        Contacto ↗
+      </button>
+      <a href="#inicio">Volver al inicio ↑</a>
+    </div>
+  </div>
+  <img class="seal" src="/media/br.webp" loading="lazy" alt="" />
+</section>
+<dialog id="portraits" class="cinema">
+  <button class="close" aria-label="Cerrar">
+    ×
+  </button>
+  <h3 class="sr">Mi historia</h3>
+  {scenes.map(([key, title, words, alt], i) => (
+    <div class="shot" hidden={!!i}>
+      <img class="haze" alt="" loading="lazy" src={media(key)} />
+      <button class="stillFrame" aria-label="Siguiente fotografía">
+        <img loading="lazy" src={media(key)} alt={alt} />
+      </button>
+      <div class="caption">
+        <small>
+          Mi historia <u></u> 0{i + 1}
+        </small>
+        <h4>{title}</h4>
+        <p>{words}</p>
+      </div>
+    </div>
+  ))}
+  <div class="reel">
+    <button class="round" data-shift="-1" aria-label="Fotografía anterior">
+      <Arrow back />
+    </button>
+    <div class="markers">
+      {scenes.map(([, title], i) => (
+        <button aria-label={title} data-shot={i} aria-pressed={!i}>
+          <i></i>
+        </button>
+      ))}
+    </div>
+    <button class="round" data-shift="1" aria-label="Fotografía siguiente">
+      <Arrow />
+    </button>
+    <button class="playStory" aria-label="Pausar historia">
+      Ⅱ
+    </button>
+  </div>
+</dialog>
+<dialog id="credits">
+  <button class="close" aria-label="Cerrar">
+    ×
+  </button>
+  <div class="farewell">
+    <div class="sun">
+      <img
+        src={profile.photo}
+        alt="BELÉN RENGIFO bajo la luz de la tarde"
+        loading="lazy"
+      />
+    </div>
+    <div class="letter">
+      <img class="signature" src="/media/br.webp" alt="" />
+      <small>
+        Contacto <u></u> BELÉN RENGIFO
+      </small>
+      <h3>Hablemos.</h3>
+      <a class="address" href={"mailto:" + profile.email}>
+        {profile.email} ↗
+      </a>
+      <div class="social">
+        {profile.links.map((x) => (
+          <a target="_blank" rel="noopener noreferrer" href={x.url}>
+            {x.name} ↗
+          </a>
+        ))}
+      </div>
+      <div class="byline">
+        <p>Concepto — BELÉN RENGIFO</p>
+        <p>Desarrollo y sonido — Codex</p>
+      </div>
+    </div>
+  </div>
+</dialog>

@@ -1,17 +1,11 @@
-# Belén Rengifo
+# BELÉN RENGIFO
 
-[Ver el portafolio](https://be1enn.github.io/)
+[Portafolio](https://be1enn.github.io/) en español. Diseño, herramientas computacionales y física en cinco actos con Astro, TypeScript, Three.js y GSAP.
 
-Experiencia bilingüe de diseño, desarrollo y física. Construida con Astro, TypeScript, Three.js y GSAP.
+Con Node.js 24 ejecuta npm ci, npm run check y npm run build. Para editar usa npm run dev. Para revisar la compilación usa npm run preview. Con Chrome y un solo servidor en el puerto 4321 ejecuta npm test. Crea la carpeta qa para las capturas de node tests/sites.mjs y node tests/frames.mjs inicio arte codigo fisica ana.
 
-## Desarrollo
+Las colecciones están en src/projects.ts, los libros en src/collection.ts, las webs en src/sites.ts, la trayectoria en src/trajectory.ts y el contacto en src/content.ts. Edita las fotos en src/components/Finale.astro. Añade solo material autorizado a public/media y genera las miniaturas con node thumbs.mjs.
 
-Con Node.js 24, instala las dependencias con `npm ci` y arranca el proyecto con `npm run dev`. Comprueba los tipos con `npm run check`. Para probar la compilación local, usa `npm run build` y luego `npm run preview`. Las pruebas de Playwright usan Chrome en el puerto 4321.
+Accesos directos con ?ver=manual#arte, ?ver=obras#arte, ?ver=academia#fisica, ?ver=memoria#fisica, ?ver=historia#ana y ?ver=contacto#ana. Usa las flechas, clic o gestos para pasar de imagen. Esc cierra el visor.
 
-## Contenido
-
-La galería está en `src/content.ts`, las actividades en `src/academic.ts` y los sitios en `src/sites.ts`. Usa únicamente recursos autorizados en `public/media`. Ejecuta `node thumbs.mjs` al incorporar imágenes.
-
-## Publicación
-
-GitHub Pages sirve la carpeta `docs` de la rama `main`. Tras cada compilación, sincroniza la salida de `dist` con `docs`, conserva el archivo `.nojekyll` y revisa los cambios antes de subirlos.
+GitHub Pages publica docs desde main. Sincroniza la compilación pública de dist con docs, conserva .nojekyll y revisa la selección antes de publicar.

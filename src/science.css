@@ -1,0 +1,371 @@
+#tint {
+  background: radial-gradient(
+    ellipse at 77% 45%,
+    #234738,
+    #12261e 45%,
+    #0b100e 83%
+  );
+}
+#codigo {
+  --gold: #d6c7ac;
+  padding-inline: 7vw;
+  gap: 5vw;
+}
+#codigo .notes {
+  width: 40%;
+}
+#codigo .statement {
+  font: italic 500 clamp(23px, 2.15vw, 38px)/1.13 var(--serif);
+  max-width: 27ch;
+  margin: 0 0 3vh;
+}
+#codigo .filters {
+  gap: 18px;
+}
+#codigo .site {
+  min-height: 115px;
+}
+#codigo .site p {
+  font-size: 14px;
+  max-width: 47ch;
+}
+#codigo .lab {
+  width: 44vw;
+  gap: 0;
+}
+#codigo #device {
+  background: linear-gradient(110deg, #292d29, #0b0c0b);
+  box-shadow:
+    4px 6px 0 #070807,
+    0 30px 60px #0005;
+  border-color: #e8e4da60;
+  transform: rotateY(-8deg) rotateX(3deg);
+}
+#codigo #device:hover,
+#codigo #device:focus-within,
+.viewing #codigo #device {
+  transform: none;
+}
+#codigo .devices {
+  gap: 20px;
+}
+#codigo .lab:before {
+  display: none;
+}
+#codigo .mock,
+#loading {
+  background: #101713;
+  color: var(--paper);
+}
+#codigo .signal i {
+  background: linear-gradient(#ebddc6, #8fa68c, transparent);
+}
+#codigo form,
+#codigo #log {
+  color: #efe4cd;
+  border-color: #e9cfa755;
+}
+#blue {
+  background: radial-gradient(
+    ellipse at 73% 40%,
+    #153647,
+    #102438 32%,
+    #050c15 78%
+  );
+}
+#fisica .lead {
+  margin: 0 0 2vh;
+  font-size: clamp(28px, 2.6vw, 52px);
+  max-width: 21ch;
+}
+#fisica .orbit svg {
+  filter: none;
+  background: radial-gradient(circle, #92c4da1a, transparent 70%);
+}
+.years,
+.paths,
+.questions,
+.roles {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.years {
+  position: relative;
+  gap: 0;
+  justify-content: space-between;
+  width: min(100%, 390px);
+  margin: 3vh 0;
+}
+.years:before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #accfdc88 7%,
+    #accfdc88 93%,
+    transparent
+  );
+}
+.years button {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  font-size: 13px;
+  position: relative;
+  letter-spacing: 0.08em;
+  padding: 0 4px;
+}
+.years button:before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  margin: 2px;
+  background: #102438;
+  outline: 1px solid #c6e4f4;
+  transform: rotate(45deg);
+  transition: 0.35s;
+}
+.years button:is(:hover, [aria-pressed="true"]):before {
+  background: #def3fc;
+  transform: rotate(135deg);
+  outline-offset: 4px;
+}
+#archive {
+  --gold: #c2e1ee;
+  background: radial-gradient(
+    ellipse at 78% 45%,
+    #17374c,
+    #0c1b2b 45%,
+    #060b13
+  );
+}
+.archiveShell {
+  width: min(84vw, 1190px);
+  margin: 10vh auto;
+  position: relative;
+}
+.archiveShell h3 {
+  font-size: clamp(44px, 6vw, 100px);
+}
+.paths {
+  gap: 2.4vw;
+  border-block: 1px solid #fff3;
+}
+.paths button,
+.questions button {
+  padding: 16px 0;
+  color: #c1cdd5;
+  font-size: 15px;
+}
+.paths button:hover,
+.questions button:hover,
+.paths [aria-pressed="true"],
+.questions [aria-pressed="true"] {
+  color: white;
+  box-shadow: 0 1px var(--gold);
+}
+[data-field] {
+  padding-top: 4vh;
+}
+[data-field] .years {
+  width: 100%;
+  margin: 0 0 3vh;
+}
+[data-field] h4 {
+  font: 500 clamp(38px, 4vw, 80px)/0.98 var(--serif);
+  max-width: 25ch;
+  margin: 18px 0;
+}
+[data-field] p {
+  max-width: 65ch;
+  line-height: 1.65;
+  color: #dce3e8;
+}
+.milestone {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 5vw;
+}
+.evidence {
+  position: relative;
+  justify-self: center;
+  width: 100%;
+}
+.evidence img {
+  max-width: 100%;
+  height: 36vh;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 26px #0005);
+  transition: transform 0.48s;
+}
+.evidence:hover img {
+  transform: scale(1.035);
+}
+.evidence .arrow {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  background: #0d1a24;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  padding: 11px;
+  border: 1px solid #fff6;
+}
+#archive summary {
+  display: grid;
+  grid-template-columns: 15% 1fr 20px;
+  align-items: center;
+  gap: 2%;
+  line-height: 1.4;
+}
+#archive summary span {
+  font-size: 13px;
+  color: var(--gold);
+}
+#archive details[open] b {
+  transform: rotate(45deg);
+}
+#archive details {
+  margin: 10px 0;
+}
+#archive .roles {
+  padding-bottom: 18px;
+}
+.roles span {
+  font-size: 14px;
+  color: var(--gold);
+  padding-bottom: 4px;
+  border-bottom: 1px solid #fff4;
+}
+.fine {
+  font-size: 13px;
+  opacity: 0.82;
+}
+.conferenceStrip {
+  display: flex;
+  overflow-x: auto;
+  gap: 28px;
+  scroll-snap-type: x proximity;
+  scrollbar-color: #9eb3c5 #0a1216;
+  padding-bottom: 22px;
+}
+.conferenceStrip button {
+  flex: none;
+  width: clamp(180px, 21vw, 310px);
+  text-align: left;
+  scroll-snap-align: start;
+  align-self: flex-start;
+}
+.conferenceStrip img {
+  display: block;
+  width: 100%;
+  height: 32vh;
+  object-fit: contain;
+  object-position: bottom left;
+  margin-bottom: 14px;
+}
+.conferenceStrip button:nth-child(even) {
+  padding-top: 4vh;
+}
+.question h4 {
+  font-style: italic;
+  margin: 5vh 0;
+}
+@media (max-width: 800px) {
+  #codigo {
+    gap: 3vh;
+  }
+  #codigo .notes,
+  #codigo .lab {
+    width: 100%;
+  }
+  #codigo .statement {
+    font-size: 21px;
+    margin-bottom: 1vh;
+    max-width: 32ch;
+  }
+  #codigo .filters {
+    gap: 13px;
+  }
+  #codigo .site {
+    min-height: auto;
+  }
+  #codigo .site p {
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  #codigo .projectLinks {
+    margin: 8px 0;
+  }
+  #codigo .devices {
+    gap: 15px;
+  }
+  #fisica .lead {
+    font-size: 26px;
+  }
+  #fisica .orbit svg {
+    height: 25svh;
+  }
+  #fisica .years {
+    margin: 18px 0 10px;
+  }
+  .years button {
+    font-size: 11px;
+  }
+  .archiveShell {
+    margin: 78px auto;
+    width: 86vw;
+  }
+  .archiveShell h3 {
+    margin: 16px 0;
+    font-size: 42px;
+  }
+  .paths,
+  .questions {
+    gap: 0 17px;
+  }
+  .paths button,
+  .questions button {
+    font-size: 13px;
+    padding: 10px 0;
+  }
+  .milestone {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+  }
+  .milestone p,
+  [data-field] p {
+    font-size: 14px;
+  }
+  .evidence img {
+    height: 27svh;
+  }
+  #archive summary {
+    font-size: 15px;
+    grid-template-columns: 21% 1fr 16px;
+  }
+  #archive summary span {
+    font-size: 11px;
+  }
+  [data-field] h4 {
+    font-size: 34px;
+  }
+}
+@media (max-width: 400px) {
+  #codigo .filters button {
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+  #codigo .filters {
+    gap: 11px;
+  }
+}

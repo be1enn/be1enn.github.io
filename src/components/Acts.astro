@@ -1,114 +1,24 @@
 ---
-import Reader from "./Reader.astro";
-import { local, events, photos, media, privateFile } from "../collection";
-import "../collection.css";
-import {
-  prints,
-  sites,
-  profile,
-  records,
-  categories,
-  skills,
-} from "../content";
-const { en } = Astro.props;
-const l = en ? 1 : 0;
-const t = (a: string, b: string) => (en ? b : a);
-
-const close = t("Cerrar", "Close");
-const demo = t("Laboratorio de ondas", "Wave lab");
+import Art from "./Art.astro";
+import Science from "./Science.astro";
+import Finale from "./Finale.astro";
+import { local } from "../collection";
+import { sites, skills } from "../content";
+const close = "Cerrar";
+const demo = "Laboratorio de ondas";
 ---
 
-<section id="arte">
-  <div class="notes">
-    <small>
-      Ⅰ <u></u> The Artist
-    </small>
-    <h2>{t("Diseño", "Design")}</h2>
-    <div class="filters">
-      {[t("Todo", "All"), ...new Set(prints.map((p) => p.kind[l]))].map(
-        (label, i) => (
-          <button data-filter={i ? label : ""} aria-pressed={i === 0}>
-            {label}
-          </button>
-        ),
-      )}
-    </div>
-    <div class="row">
-      <button class="round" id="back" aria-label={t("Anterior", "Previous")}>
-        ←
-      </button>
-      <output id="index">01 / {String(prints.length).padStart(2, "0")}</output>
-      <button class="round" id="next" aria-label={t("Siguiente", "Next")}>
-        →
-      </button>
-    </div>
-    <button data-open="catalog" class="line catalogLink">
-      {t("Índice de obras", "Works index")} ↗
-    </button>
-  </div>
-  <div class="wall" id="print">
-    <img
-      class="wing"
-      id="leftprint"
-      alt=""
-      loading="lazy"
-      src={prints.at(-1)?.src}
-    />
-    <img
-      class="wing"
-      id="rightprint"
-      alt=""
-      loading="lazy"
-      src={prints[1]?.src}
-    />
-    {prints.map((p, i) => (
-      <button hidden={i !== 0} data-open={"piece" + i} data-kind={p.kind[l]}>
-        <img src={p.src} alt={p.alt[l]} loading="lazy" />
-        <span>{p.title}　↗</span>
-      </button>
-    ))}
-  </div>
-</section>
-<dialog id="catalog">
-  <button class="close" aria-label={close}>
-    ×
-  </button>
-  <div class="catalogBody">
-    <small>
-      {local
-        ? t("The Artist — Edición privada", "The Artist — Private edition")
-        : "The Artist"}
-    </small>
-    <h3>{t("Índice de obras", "Works index")}</h3>
-    <div class="mosaic">
-      {prints.map((p, i) => (
-        <button data-open={"piece" + i}>
-          <img src={p.src} loading="lazy" alt={p.alt[l]} />
-          <span>
-            {p.title} <sup>{String(p.pages.length).padStart(2, "0")}</sup>
-          </span>
-        </button>
-      ))}
-    </div>
-  </div>
-</dialog>
-{prints.map((p, i) => (
-  <Reader
-    id={"piece" + i}
-    title={p.title}
-    caption={p.context[l]}
-    label={p.kind[l] + " — " + p.credits}
-    alt={p.alt[l]}
-    urls={p.pages}
-    en={en}
-  />
-))}
+<Art />
 <section id="codigo">
   <div class="notes">
     <small>
-      Ⅱ <u></u> The Architect
+      Acto II <u></u> Ideas digitales
     </small>
-    <h2>{t("Desarrollo", "Development")}</h2>
+    <h2>Desarrollo</h2>
+    <p class="statement">
+      Uso mis conocimientos de programación y herramientas computacionales con
+      apoyo de inteligencia artificial para dar forma a mis ideas.
+    </p>
     <div class="filters">
       {sites.map((s, i) => (
         <button data-site={i} aria-pressed={!i}>
@@ -118,27 +28,23 @@ const demo = t("Laboratorio de ondas", "Wave lab");
     </div>
     {sites.map((s, i) => (
       <div class="site" hidden={!!i}>
-        <p>{s.role[l]}</p>
+        <p>{s.role}</p>
         {s.url && (
           <div class="projectLinks">
             <a href={s.url} target="_blank" rel="noopener">
-              {t("Visitar web", "Visit site")} ↗
+              {"Visitar web"} ↗
             </a>
             <a href={s.repo} target="_blank" rel="noopener">
               GitHub ↗
             </a>
-            <button data-open={"source" + i}>
-              {t("Código", "Code")} &lt;/&gt;
-            </button>
-            {s.video && (
-              <button data-open="tour">{t("Video", "Video")} ▷</button>
-            )}
+            <button data-open={"source" + i}>{"Código"} &lt;/&gt;</button>
+            {s.video && <button data-open="tour">{"Video"} ▷</button>}
           </div>
         )}
       </div>
     ))}
     <button data-open="stack" class="line">
-      {t("Conocimientos y herramientas", "Skills and tools")} ↗
+      {"Conocimientos y herramientas"} ↗
     </button>
   </div>
   <div class="lab">
@@ -146,7 +52,7 @@ const demo = t("Laboratorio de ondas", "Wave lab");
       <div id="device">
         <div class="preview" id="live">
           <span id="loading" role="status">
-            {t("Cargando web…", "Loading site…")}
+            {"Cargando web…"}
           </span>
           <iframe
             title="CEFUNT"
@@ -164,35 +70,27 @@ const demo = t("Laboratorio de ondas", "Wave lab");
         </div>
       </div>
       <div class="filters devices">
-        {[
-          t("Escritorio", "Desktop"),
-          t("Tableta", "Tablet"),
-          t("Móvil", "Mobile"),
-        ].map((label, i) => (
+        {["Escritorio", "Tableta", "Móvil"].map((label, i) => (
           <button data-screen={i} aria-pressed={!i}>
             {label}
           </button>
         ))}
-        <button
-          id="zoom"
-          aria-label={t("Ampliar vista", "Expand view")}
-          aria-expanded="false"
-        >
+        <button id="zoom" aria-label={"Ampliar vista"} aria-expanded="false">
           ⤢
         </button>
       </div>
     </div>
-    <form>
+    <form hidden>
       <label for="cli">❯</label>
       <input
         id="cli"
         autocomplete="off"
         aria-label="Terminal"
-        placeholder="help — sin — cos — code"
+        placeholder="ayuda / seno / coseno / código"
       />
-      <button aria-label={t("Ejecutar", "Run")}>↵</button>
+      <button aria-label={"Ejecutar"}>↵</button>
     </form>
-    <output id="log"></output>
+    <output id="log" hidden></output>
   </div>
 </section>
 {sites.map(
@@ -208,7 +106,7 @@ const demo = t("Laboratorio de ondas", "Wave lab");
             <h3>{s.name}</h3>
             <pre><code>{s.code}</code></pre>
             <a class="line" href={s.source} target="_blank" rel="noopener">
-              {t("Ver archivo en GitHub", "View file on GitHub")} ↗
+              {"Ver archivo en GitHub"} ↗
             </a>
           </div>
         </article>
@@ -228,7 +126,7 @@ const demo = t("Laboratorio de ondas", "Wave lab");
         preload="none"
         src={local ? "/owner/paseo.mp4" : sites[0].video}
         poster="/media/cefunt.webp"
-        aria-label={t("Recorrido sin sonido", "Silent tour")}
+        aria-label={"Recorrido sin sonido"}
       ></video>
     </div>
   </article>
@@ -239,19 +137,14 @@ const demo = t("Laboratorio de ondas", "Wave lab");
   </button>
   <article>
     <div>
-      <small>The Architect</small>
-      <h3>{t("Herramientas", "Tools")}</h3>
+      <small>Ideas digitales</small>
+      <h3>{"Herramientas"}</h3>
       <p>
-        {t(
-          "Me acerco a la programación por curiosidad. Comprender su lógica me permite dar forma a mis ideas.",
-          "Curiosity drew me to programming. Understanding its logic helps me give shape to my ideas.",
-        )}
+        {
+          "La programación me ayuda a explorar preguntas de física. Para crear páginas web, combino esa lógica con diseño gráfico y herramientas de inteligencia artificial."
+        }
       </p>
-      {[
-        t("Conocimientos", "Skills"),
-        t("En aprendizaje", "Learning"),
-        t("Con asistencia de IA", "AI-assisted"),
-      ].map(
+      {["Conocimientos", "En aprendizaje", "Con asistencia de IA"].map(
         (label, i) =>
           Object.values(skills)[i].length > 0 && (
             <p>
@@ -262,310 +155,5 @@ const demo = t("Laboratorio de ondas", "Wave lab");
     </div>
   </article>
 </dialog>
-<section id="fisica">
-  <div class="notes">
-    <small>
-      Ⅲ <u></u> The Scientist
-    </small>
-    <h2>{t("Física", "Physics")}</h2>
-    <p class="lead">
-      {t(
-        "Cosmología, gravitación y física teórica.",
-        "Cosmology, gravitation and theoretical physics.",
-      )}
-    </p>
-    <button data-open="archive" class="line">
-      {t("Archivo académico", "Academic archive")} ↗
-    </button>
-    <button class="line secondary" data-open="meetings">
-      {t("Memoria visual", "Visual archive")} ↗
-    </button>
-  </div>
-  <div class="orbit">
-    <svg viewBox="-155 -155 310 310" aria-hidden="true">
-      <circle
-        id="path"
-        r="94"
-        fill="none"
-        stroke="#b8ecff"
-        stroke-dasharray="2 4"
-      />
-      <circle r="12" fill="#060e19" stroke="white" />
-      <circle id="body" cx="94" r="5" fill="white" />
-    </svg>
-    <div class="math">
-      <small>{t("Órbita circular", "Circular orbit")}</small>
-      <label for="radius">
-        {t("Radio", "Radius")}{" "}
-        <input id="radius" type="range" min="1" max="4" value="2.5" step=".1" />
-      </label>
-      <output id="period"></output>
-      <p>
-        {t(
-          "Modelo newtoniano — GM = 1 en unidades normalizadas. Fondo artístico.",
-          "Newtonian model — GM = 1 in normalized units. Artistic background.",
-        )}
-      </p>
-    </div>
-  </div>
-</section>
-<Reader
-  id="meetings"
-  title={t("Memoria visual", "Visual archive")}
-  caption={t(
-    "Carteles y encuentros de la comunidad de Física. Las funciones acreditadas figuran en el archivo académico.",
-    "Posters and gatherings from the physics community. Documented roles are listed in the academic archive.",
-  )}
-  label="The Scientist"
-  urls={events.map((e) => e.url)}
-  labels={events.map((e) => e.date + " — " + e.title)}
-  en={en}
-/>
-{local && (
-  <Reader
-    id="resume"
-    title={t("Currículum académico", "Academic CV")}
-    label={t("Revisión privada", "Private review")}
-    caption="Ana Belén Ordoñez"
-    urls={[privateFile("d48-1"), privateFile("d48-2")]}
-    en={en}
-  />
-)}
-{local &&
-  records
-    .filter((r) => r.proof)
-    .map((r) => (
-      <Reader
-        id={"proof" + r.proof}
-        label={t("Revisión privada", "Private review")}
-        title={r.title[l]}
-        caption={r.date + " — " + r.detail[l]}
-        urls={Array.from({ length: r.proof === 65 ? 1 : 2 }, (_, i) =>
-          privateFile("d" + r.proof + "-" + (i + 1)),
-        )}
-        en={en}
-      />
-    ))}
-<dialog id="archive">
-  <button class="close" aria-label={close}>
-    ×
-  </button>
-  <article>
-    <div>
-      <small>The Scientist</small>
-      <h3>{t("Archivo académico", "Academic archive")}</h3>
-      {local && (
-        <button class="line cvLink" data-open="resume">
-          {t("Ver CV en privado", "View private CV")} ↗
-        </button>
-      )}
-      {categories.map((c, i) => (
-        <details open={i === 0}>
-          <summary>{c[l]}</summary>
-          {i === 1 && (
-            <p>
-              {t(
-                "Fichas de los certificados. Los originales con firmas se conservan en privado.",
-                "Certificate summaries. Signed originals are kept private.",
-              )}
-            </p>
-          )}
-          <div class="timeline">
-            {records
-              .filter((r) => r.category === i)
-              .sort((a, b) => a.date.localeCompare(b.date))
-              .map((r) => (
-                <div>
-                  <h4>
-                    {r.date} {r.title[l]}
-                  </h4>
-                  <p>{r.detail[l]}</p>
-                  {r.status && (
-                    <p>
-                      {en
-                        ? r.status
-                        : {
-                            submitted: "Enviado",
-                            review: "En revisión",
-                            accepted: "Aceptado",
-                            published: "Publicado",
-                          }[r.status]}
-                    </p>
-                  )}
-                  {r.role && (
-                    <p>
-                      {en
-                        ? r.role
-                        : {
-                            attendance: "Asistencia",
-                            organizer: "Organización",
-                            author: "Autoría",
-                            speaker: "Ponencia",
-                          }[r.role]}
-                    </p>
-                  )}
-                  {r.proof && (
-                    <button class="line" data-open={"proof" + r.proof}>
-                      {t("Ver certificado", "View certificate")} ↗
-                    </button>
-                  )}
-                  {r.url && <a href={r.url}>{t("Fuente", "Source")} ↗</a>}
-                  {r.image && (
-                    <a href={r.image}>
-                      <img loading="lazy" alt={r.title[l]} src={r.image} />
-                    </a>
-                  )}
-                  {r.pdf && (
-                    <details>
-                      <summary>{t("Documento", "Document")}</summary>
-                      <iframe
-                        title={r.title[l]}
-                        src={r.pdf}
-                        loading="lazy"
-                      ></iframe>
-                      <a href={r.pdf}>PDF ↗</a>
-                    </details>
-                  )}
-                </div>
-              ))}
-            {!records.some((r) => r.category === i) && (
-              <p>
-                {t(
-                  "Sin material público por ahora.",
-                  "No public material yet.",
-                )}
-              </p>
-            )}
-          </div>
-        </details>
-      ))}
-    </div>
-  </article>
-</dialog>
-<section id="ana">
-  <div class="notes">
-    <small>
-      {t("Epílogo", "Epilogue")} <u></u> The Convergence
-    </small>
-    <h2>
-      Belén <em>Rengifo</em>
-    </h2>
-    <p>
-      {t(
-        "Soy Ana Belén Ordoñez. Estudio Física, diseño identidades visuales y doy tutorías de ciencias.",
-        "I’m Ana Belén Ordoñez. I study physics, design visual identities and tutor students in science.",
-      )}
-    </p>
-    <p class="lead">
-      {t(
-        "El cosmos es una obra de arte en sí mismo.",
-        "The cosmos is a work of art in itself.",
-      )}
-    </p>
-    <button class="line story" data-open="portraits">
-      {t("Mi historia", "My story")} ↗
-    </button>
-    <button class="line" data-open="credits">
-      {t("Contacto y créditos", "Contact and credits")} ↗
-    </button>
-    <a href="#inicio">{t("Volver al inicio", "Back to start")} ↑</a>
-  </div>
-</section>
-<dialog id="portraits">
-  <button class="close" aria-label={close}>
-    ×
-  </button>
-  <article>
-    <div class="portraitPlate">
-      <img
-        class="heroPortrait"
-        loading="lazy"
-        src={profile.photo}
-        alt={photos[0][en ? "en" : "es"]}
-      />
-      <div class="photoList">
-        {photos.map((f, i) => (
-          <button
-            data-portrait={i}
-            aria-pressed={!i}
-            aria-label={f[en ? "en" : "es"]}
-          >
-            <img src={media(f.key)} loading="lazy" alt="" />
-          </button>
-        ))}
-      </div>
-    </div>
-    <div>
-      <small>The Convergence</small>
-      <h3>{t("Mi historia", "My story")}</h3>
-      {[
-        t(
-          "Estudio Física y trabajo en diseño, branding y marketing. También doy tutorías de ciencias. Me gusta un poema que incomoda el pensamiento tanto como una imagen capaz de decir lo que no alcanzo a expresar con palabras.",
-          "I study physics and work in design, branding and marketing. I also tutor science. I love a poem that unsettles my thinking as much as an image that says what words cannot.",
-        ),
-        t(
-          "Me acerqué a la programación por curiosidad. Entender su lógica me permite convertir ideas en proyectos digitales. La misma curiosidad me lleva de la cosmología a la neurofísica, la teoría del caos y la información.",
-          "Curiosity brought me to programming. Understanding its logic lets me turn ideas into digital projects. That same curiosity takes me from cosmology to neurophysics, chaos and information theory.",
-        ),
-        t(
-          "Me fascina que la materia de la que está hecho el universo haya llegado a organizarse de tal manera que pueda preguntarse por su propia existencia. Por eso, para mí, la física y la filosofía van de la mano.",
-          "I am fascinated that the matter of the universe has organised itself in a way that can question its own existence. For me, physics and philosophy go hand in hand.",
-        ),
-        t(
-          "Todavía tengo un par de obras en proceso. Al escribir, diseñar o estudiar el universo, vuelvo al mismo propósito. Comprender, interpretar y crear.",
-          "I still have a couple of works in progress. Whether I write, design or study the universe, I return to the same purpose. To understand, interpret and create.",
-        ),
-      ].map((text, i) => (
-        <p class="voice" hidden={i !== 0}>
-          {text}
-        </p>
-      ))}
-      <div class="turn">
-        <button
-          class="round"
-          data-turn="-1"
-          aria-label={t("Anterior", "Previous")}
-        >
-          ←
-        </button>
-        <output>01 / 04</output>
-        <button class="round" data-turn="1" aria-label={t("Siguiente", "Next")}>
-          →
-        </button>
-      </div>
-    </div>
-  </article>
-</dialog>
-<dialog id="credits">
-  <button class="close" aria-label={close}>
-    ×
-  </button>
-  <article>
-    {profile.photo && (
-      <img src={profile.photo} alt="Belén Rengifo" loading="lazy" />
-    )}
-    <div>
-      <small>The Convergence</small>
-      <h3>{t("Contacto", "Contact")}</h3>
-      <p>
-        {t(
-          "El arte, la tecnología y la ciencia son tres lenguajes para acercarme a una misma realidad. Me dedico al diseño, el branding y el marketing. También escribo y enseño ciencias.",
-          "Art, technology and science are three languages I use to approach the same reality. I work in design, branding and marketing. I also write and teach science.",
-        )}
-      </p>
-      {profile.email ? (
-        <a href={"mailto:" + profile.email}>{profile.email}</a>
-      ) : (
-        <p>{t("Contacto público pendiente.", "Public contact pending.")}</p>
-      )}
-      {profile.links.map((x) => (
-        <p>
-          <a href={x.url}>{x.name} ↗</a>
-        </p>
-      ))}
-      <hr />
-      <p>{t("Concepto", "Concept")} — Belén Rengifo</p>
-      <p>{t("Desarrollo y sonido", "Development and audio")} — Codex</p>
-    </div>
-  </article>
-</dialog>
+<Science />
+<Finale />

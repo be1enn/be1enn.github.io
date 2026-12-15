@@ -1,7 +1,6 @@
-import type { Pair } from "./content";
 type Site = {
   name: string;
-  role: Pair;
+  role: string;
   repo?: string;
   url?: string;
   source?: string;
@@ -12,10 +11,7 @@ type Site = {
 export const sites: Site[] = [
   {
     name: "CEFUNT",
-    role: [
-      "El portal del Centro de Estudiantes de Física de la UNT reúne la malla curricular, los sílabos y las oportunidades académicas.",
-      "The UNT Physics Student Centre brings the curriculum, syllabi and academic opportunities together.",
-    ],
+    role: "Centro de Estudiantes de Física de la UNT. Una guía de cursos, sílabos y oportunidades académicas.",
     repo: "https://github.com/fisica-unt/cefunt-website",
     url: "https://fisica-unt.github.io/cefunt-website/",
     source:
@@ -26,10 +22,7 @@ export const sites: Site[] = [
   },
   {
     name: "GRACOCC",
-    role: [
-      "El grupo de Gravitación, Cosmología, Campos y Cuerdas comparte sus investigaciones, publicaciones y encuentros científicos.",
-      "The Gravitation, Cosmology, Fields and Strings group shares its research, publications and scientific meetings.",
-    ],
+    role: "El grupo de Gravitación, Cosmología, Campos y Cuerdas comparte sus investigaciones, publicaciones y encuentros científicos.",
     repo: "https://github.com/gracocc/website",
     url: "https://gracocc.github.io/website/",
     source:
@@ -39,10 +32,7 @@ export const sites: Site[] = [
   },
   {
     name: "Escuela UNT",
-    role: [
-      "La Escuela Profesional de Física de la UNT conecta a futuros estudiantes y a la comunidad universitaria con el plan de estudios, la investigación y los servicios académicos.",
-      "The UNT School of Physics connects prospective students and the university community with its curriculum, research and academic services.",
-    ],
+    role: "Escuela Profesional de Física de la UNT. Plan de estudios, investigación y servicios para estudiantes.",
     repo: "https://github.com/fisica-unt/escuela-fisica-website",
     url: "https://fisica-unt.github.io/escuela-fisica-website/",
     source:
@@ -51,10 +41,7 @@ export const sites: Site[] = [
     code: "const physicsStartYear = 1961;\nconst yearsTeachingPhysics = new Date().getUTCFullYear() - physicsStartYear;",
   },
   {
-    name: "Lab",
-    role: [
-      "Transforma una función en movimiento. Escribe sin, cos o code en la terminal.",
-      "Turn a function into motion. Enter sin, cos or code in the terminal.",
-    ],
+    name: "Laboratorio",
+    role: "Transforma una función en movimiento. Escribe seno, coseno o código en la terminal.",
   },
 ];

@@ -1,63 +1,88 @@
 ---
+import Arrow from "./Arrow.astro";
 interface Props {
   id: string;
   title: string;
-
   caption: string;
   label: string;
   urls: string[];
-  en: boolean;
-  alt?: string;
   labels?: string[];
+  groups?: { name: string; images: string[] }[];
+  tint?: string;
+  en?: boolean;
 }
-const { id, title, caption, label, urls, en, alt, labels } = Astro.props;
-const t = (es: string, english: string) => (en ? english : es);
+const {
+  id,
+  title,
+  caption,
+  label,
+  urls,
+  labels,
+  groups,
+  tint = "#102438",
+} = Astro.props;
 ---
 
-<dialog id={id} class="reader">
-  <button class="close" aria-label={t("Cerrar", "Close")}>
+<dialog id={id} class="reader" style={"--tone:" + tint}>
+  <button class="close" aria-label="Cerrar">
     ×
   </button>
   <article>
     <div class="plate">
-      <a
-        class="original"
-        href={urls[0]}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={t("Ampliar", "Enlarge")}
+      <button
+        class="advance"
+        aria-label={
+          urls.length > 1 ? "Pasar a la siguiente imagen" : "Ampliar imagen"
+        }
       >
         <img
           src={urls[0]}
-          alt={alt ?? labels?.[0] ?? title}
+          alt={labels?.[0] ?? title}
           loading="lazy"
           decoding="async"
         />
-      </a>
-      {urls.length > 1 && (
-        <div class="turn">
-          <button
-            class="round"
-            data-turn="-1"
-            aria-label={t("Anterior", "Previous")}
+      </button>
+      <div class="turn">
+        {urls.length > 1 && (
+          <>
+            <button class="round" data-turn="-1" aria-label="Anterior">
+              <Arrow back />
+            </button>
+            <output>01 / {String(urls.length).padStart(2, "0")}</output>
+            <button class="round" data-turn="1" aria-label="Siguiente">
+              <Arrow />
+            </button>
+          </>
+        )}
+        <button class="expand" aria-label="Ampliar imagen">
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
           >
-            ←
-          </button>
-          <output>01 / {String(urls.length).padStart(2, "0")}</output>
-          <button
-            class="round"
-            data-turn="1"
-            aria-label={t("Siguiente", "Next")}
-          >
-            →
-          </button>
-        </div>
-      )}
+            <circle cx="10" cy="10" r="6.8" />
+            <path d="M15 15l6 6M6 10h8M10 6v8" />
+          </svg>{" "}
+          Ampliar
+        </button>
+      </div>
     </div>
     <div class="legend">
       <small>{label}</small>
       <h3>{title}</h3>
       <p>{caption}</p>
+      {groups && (
+        <div class="chapters">
+          {groups.map((g, i) => (
+            <button aria-pressed={!i} data-part={i}>
+              {g.name}
+            </button>
+          ))}
+        </div>
+      )}
       {labels && (
         <p class="frameLabel" aria-live="polite">
           {labels[0]}
@@ -69,8 +94,9 @@ const t = (es: string, english: string) => (en ? english : es);
             <button
               data-page={url}
               data-label={labels?.[j]}
-              aria-pressed={j === 0}
-              aria-label={labels?.[j] ?? t("Página ", "Page ") + (j + 1)}
+              data-group={groups?.findIndex((g) => g.images.includes(url)) ?? 0}
+              aria-pressed={!j}
+              aria-label={labels?.[j] ?? "Página " + (j + 1)}
             >
               <img
                 loading="lazy"
@@ -83,14 +109,6 @@ const t = (es: string, english: string) => (en ? english : es);
           ))}
         </div>
       )}
-      <a
-        class="line original"
-        href={urls[0]}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        {t("Ampliar imagen", "Enlarge image")} ↗
-      </a>
     </div>
   </article>
 </dialog>

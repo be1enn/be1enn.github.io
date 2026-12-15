@@ -1,0 +1,106 @@
+---
+import { projects } from "../projects";
+import { media } from "../collection";
+import Arrow from "./Arrow.astro";
+import Reader from "./Reader.astro";
+---
+
+<section id="arte">
+  <div class="notes">
+    <small>
+      Acto I <u></u> Diseño gráfico
+    </small>
+    {projects.map((p, i) => (
+      <div class="project" hidden={!!i}>
+        <h2>{p.title}</h2>
+        <div class="kicker">{p.type}</div>
+        <p>{p.intro}</p>
+        <button class="line" data-open={"piece" + i}>
+          {i === 0 ? "Abrir manual" : "Explorar colección"} ↗
+        </button>
+      </div>
+    ))}
+    <div class="row">
+      <button class="round" id="back" aria-label="Colección anterior">
+        <Arrow back />
+      </button>
+      <output id="index">01 / 05</output>
+      <button class="round" id="next" aria-label="Colección siguiente">
+        <Arrow />
+      </button>
+      <button data-open="catalog" class="line catalogLink">
+        Índice
+      </button>
+    </div>
+  </div>
+  <div class="exhibition" id="print">
+    {projects.map((p, i) => (
+      <div class="spread" hidden={!!i} data-tint={p.tint}>
+        {p.side.map((key, k) => (
+          <button
+            class="leaf"
+            data-jump={k ? -1 : 1}
+            aria-label={k ? "Colección anterior" : "Colección siguiente"}
+          >
+            <img loading="lazy" src={media(key)} alt="" />
+          </button>
+        ))}
+        <button
+          class="featured"
+          data-jump="1"
+          aria-label="Ver la siguiente colección"
+        >
+          <img
+            loading="lazy"
+            src={media(p.cover)}
+            alt={p.title + " — " + p.type}
+          />
+        </button>
+      </div>
+    ))}
+  </div>
+</section>
+<dialog id="catalog">
+  <button class="close" aria-label="Cerrar">
+    ×
+  </button>
+  <div class="folioIndex">
+    <small>
+      Acto I <u></u> Diseño
+    </small>
+    <h3>Colecciones</h3>
+    {projects.map((p, i) => (
+      <button data-open={"piece" + i}>
+        <span>0{i + 1}</span>
+        <b>{p.title}</b>
+        <span>{p.type}</span>
+        <Arrow />
+      </button>
+    ))}
+  </div>
+</dialog>
+{projects.map((p, i) => (
+  <Reader
+    id={"piece" + i}
+    title={p.title}
+    label={p.type}
+    caption={p.intro}
+    urls={p.groups.flatMap((g) => g.images)}
+    groups={p.groups}
+    tint={p.tint}
+  />
+))}
+<dialog id="loupe">
+  <button class="close" aria-label="Cerrar ampliación">
+    ×
+  </button>
+  <h3 class="sr">Ampliación</h3>
+  <div class="scrollImage">
+    <img alt="" />
+  </div>
+  <div class="magnify">
+    <button aria-label="Reducir">−</button>
+    <output>100 %</output>
+    <button aria-label="Acercar">+</button>
+  </div>
+</dialog>

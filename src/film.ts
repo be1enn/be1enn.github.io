@@ -5,7 +5,7 @@ const get = (s: string) => document.querySelector<HTMLElement>(s)!;
 const root = document.documentElement,
   motion = get("#motion"),
   menu = get("#menu");
-const en = root.lang === "en";
+
 let still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const sections = [...document.querySelectorAll("section")];
 const state = { p: 0, x: 0, y: 0, still };
@@ -27,7 +27,6 @@ function progress() {
   document
     .querySelectorAll("nav a")
     .forEach((a, j) => a.classList.toggle("on", i === j + 1));
-  get("#lang").setAttribute("href", (en ? "/" : "/en") + "#" + sections[i].id);
 }
 addEventListener("scroll", progress, { passive: true });
 addEventListener("resize", progress);
@@ -38,13 +37,7 @@ function direct(intro = false) {
   root.classList.toggle("still", still);
   motion.setAttribute("aria-pressed", String(still));
   motion.textContent = still ? "▶" : "Ⅱ";
-  motion.ariaLabel = still
-    ? en
-      ? "Resume motion"
-      : "Reanudar movimiento"
-    : en
-      ? "Pause motion"
-      : "Pausar movimiento";
+  motion.ariaLabel = still ? "Reanudar movimiento" : "Pausar movimiento";
   if (!intro) return;
   ctx = gsap.context(() => {
     if (!still && intro && !location.hash) {

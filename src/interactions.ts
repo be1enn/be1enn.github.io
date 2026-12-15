@@ -1,4 +1,6 @@
-import { readers } from "./reader";
+import { story } from "./story";
+import { archive } from "./archive";
+import { readers, exhibition } from "./reader";
 import { setupShowcase } from "./showcase";
 import gsap from "gsap";
 export function bind(state: { still: boolean; p: number }) {
@@ -6,19 +8,6 @@ export function bind(state: { still: boolean; p: number }) {
   const all = (x: string) =>
     Array.from(document.querySelectorAll<HTMLElement>(x));
 
-  const choose = (
-    selector: string,
-    fn: (b: HTMLElement, i: number) => void,
-  ) => {
-    const list = all(selector);
-    list.forEach(
-      (b, i) =>
-        (b.onclick = () => {
-          list.forEach((n) => n.setAttribute("aria-pressed", String(b === n)));
-          fn(b, i);
-        }),
-    );
-  };
   all("[data-open]").forEach(
     (b) =>
       (b.onclick = () => {
@@ -37,67 +26,15 @@ export function bind(state: { still: boolean; p: number }) {
     d.querySelector("button")!.onclick = () => (d as HTMLDialogElement).close();
     d.onclose = () => d.querySelectorAll("video").forEach((v) => v.pause());
   });
-  const left = $("#leftprint") as HTMLImageElement,
-    right = $("#rightprint") as HTMLImageElement;
-  const works = all(".wall button");
-  let shown = works,
-    index = 0;
-  function slide(delta: number) {
-    index = (index + delta + shown.length) % shown.length;
-    left.hidden = shown.length < 2;
-    right.hidden = shown.length < 3;
-    left.src =
-      shown[(index + shown.length - 1) % shown.length].querySelector(
-        "img",
-      )!.src;
-    right.src = shown[(index + 1) % shown.length].querySelector("img")!.src;
-    works.forEach((w) => (w.hidden = w !== shown[index]));
-    $("#index").textContent = [index + 1, shown.length]
-      .map((n) => String(n).padStart(2, "0"))
-      .join(" / ");
-    for (const key of ["#back", "#next"])
-      ($(key) as HTMLButtonElement).disabled = shown.length === 1;
-    if (!state.still)
-      gsap.fromTo(
-        shown[index],
-        { xPercent: (delta || 1) * 47, rotationY: 35, opacity: 0.25 },
-        {
-          xPercent: 0,
-          rotationY: 0,
-          opacity: 1,
-          duration: 0.63,
-          ease: "power3.out",
-          overwrite: true,
-        },
-      );
-  }
-  choose("[data-filter]", (b) => {
-    shown = works.filter(
-      (w) => !b.dataset.filter || w.dataset.kind === b.dataset.filter,
-    );
-    index = 0;
-    slide(0);
-  });
-  $("#back").onclick = () => slide(-1);
-  $("#next").onclick = () => slide(1);
-  let x = 0;
-  $(".wall").addEventListener("touchstart", (e) => (x = e.touches[0].clientX), {
-    passive: true,
-  });
-  $(".wall").addEventListener("touchend", (e) => {
-    const dx = x - e.changedTouches[0].clientX;
-    if (Math.abs(dx) > 50) slide(Math.sign(dx));
-  });
-  addEventListener("keydown", (e) => {
-    if (Math.round(state.p) === 1 && !document.querySelector("dialog[open]")) {
-      if (e.key === "ArrowRight") slide(1);
-      if (e.key === "ArrowLeft") slide(-1);
-    }
-  });
+  exhibition(state);
   readers(state);
+  archive(state);
+  story(state);
   const view = new URLSearchParams(location.search).get("ver");
   const views: Record<string, string> = {
     obras: "catalog",
+    manual: "piece0",
+    contacto: "credits",
     historia: "portraits",
     memoria: "meetings",
     academia: "archive",
@@ -105,20 +42,12 @@ export function bind(state: { still: boolean; p: number }) {
   if (view && Object.hasOwn(views, view)) {
     requestAnimationFrame(() =>
       document
-        .querySelector<HTMLButtonElement>('[data-open="' + views[view] + '"]')
+        .querySelector<HTMLButtonElement>(
+          '[data-open="' + views[view] + '"]:not([data-year])',
+        )
         ?.click(),
     );
   }
-  addEventListener("pointermove", (e) => {
-    if (e.pointerType !== "mouse" || state.still) return;
-    if (Math.round(state.p) === 1)
-      gsap.to(".wall button:not([hidden])", {
-        rotationY: (e.clientX / innerWidth - 0.5) * 16,
-        rotationX: (0.5 - e.clientY / innerHeight) * 14,
-        duration: 0.45,
-        overwrite: "auto",
-      });
-  });
   setupShowcase();
   all(".signal").forEach((n) => (n.innerHTML = "<i></i>".repeat(64)));
   const bars = all(".signal i"),
@@ -129,12 +58,21 @@ export function bind(state: { still: boolean; p: number }) {
   const source = "y = Math.sin(x + t)";
   $("form").onsubmit = (e) => {
     e.preventDefault();
-    const c = cli.value.trim().toLowerCase();
+    const raw = cli.value.trim().toLowerCase();
+    const c =
+      (
+        {
+          seno: "sin",
+          coseno: "cos",
+          código: "code",
+          codigo: "code",
+        } as Record<string, string>
+      )[raw] ?? raw;
     cli.value = "";
     code = c === "code";
     if (["sin", "cos", "code"].includes(c))
       all("[data-site]")
-        .find((n) => n.innerText === "Lab")
+        .find((n) => n.innerText === "Laboratorio")
         ?.click();
     if (!state.still && (code || ["cos", "sin"].includes(c))) {
       phase = 0;
@@ -161,7 +99,7 @@ export function bind(state: { still: boolean; p: number }) {
             ? "✦ #ff0000 + #00ff00 + #0000ff"
             : c === "code" || c === mode
               ? source.replace("sin", mode)
-              : "sin — cos — code — π? pi — rgb — 42";
+              : "seno / coseno / código / pi / rgb / 42";
     draw();
   };
   function draw() {

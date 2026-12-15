@@ -1,0 +1,272 @@
+---
+import Reader from "./Reader.astro";
+import Arrow from "./Arrow.astro";
+import { local, media, privateFile } from "../collection";
+import { moments, credentials, questions, meetings } from "../trajectory";
+const panels = [
+  "Trayectoria",
+  "Formación",
+  "Experiencia",
+  "Congresos",
+  "Certificados",
+  "Investigación",
+  "Intereses",
+];
+---
+
+<section id="fisica">
+  <div class="notes">
+    <small>
+      Acto III <u></u> Campo gravitatorio
+    </small>
+    <h2>Física</h2>
+    <p class="lead">De la gravedad al origen del universo.</p>
+    <p>
+      Estudio Física en la Universidad Nacional de Trujillo. Desde 2026 formo
+      parte de GRACOCC.
+    </p>
+    <div class="years">
+      {moments.map((m, i) => (
+        <button data-open="archive" data-year={i}>
+          {m.year}
+        </button>
+      ))}
+    </div>
+    <button data-open="archive" class="line">
+      Archivo académico ↗
+    </button>
+    <button class="line secondary" data-open="meetings">
+      Congresos ↗
+    </button>
+  </div>
+  <div class="orbit">
+    <svg viewBox="-155 -155 310 310" aria-hidden="true">
+      <defs>
+        <radialGradient id="core" cx=".34" cy=".25">
+          <stop stop-color="#d3e8ee" />
+          <stop offset=".5" stop-color="#557792" />
+          <stop offset="1" stop-color="#050e16" />
+        </radialGradient>
+      </defs>
+      {[50, 88, 132].map((r) => (
+        <circle r={r} fill="none" stroke="#a5ddf238" stroke-width=".6" />
+      ))}
+      {Array.from({ length: 60 }, (_, i) => (
+        <path
+          d={"M0 -145V-" + (i % 5 ? 142 : 137)}
+          stroke="#b4d2e494"
+          stroke-width=".7"
+          transform={"rotate(" + 6 * i + ")"}
+        />
+      ))}
+      <circle
+        id="path"
+        r="94"
+        fill="none"
+        stroke="#c8e1ea"
+        stroke-dasharray="2 4"
+      />
+      <circle r="16" fill="url(#core)" />
+      <circle id="body" cx="94" r="5" fill="#fffaf0" />
+    </svg>
+    <div class="math">
+      <small>Órbita circular</small>
+      <label for="radius">
+        Radio{" "}
+        <input id="radius" type="range" min="1" max="4" value="2.5" step=".1" />
+      </label>
+      <output id="period"></output>
+      <p>
+        Modelo newtoniano con GM = 1 en unidades normalizadas. El fondo es una
+        interpretación artística.
+      </p>
+    </div>
+  </div>
+</section>
+<dialog id="archive">
+  <button class="close" aria-label="Cerrar">
+    ×
+  </button>
+  <div class="archiveShell">
+    <small>
+      III <u></u> Física
+    </small>
+    <h3>Archivo académico</h3>
+    <div class="paths">
+      {panels.map((p, i) => (
+        <button data-panel={i} aria-pressed={!i}>
+          {p}
+        </button>
+      ))}
+    </div>
+    <div data-field>
+      <div class="years">
+        {moments.map((m, i) => (
+          <button data-moment={i} aria-pressed={i === 3}>
+            {m.year}
+          </button>
+        ))}
+      </div>
+      {moments.map((m, i) => (
+        <div class="milestone" hidden={i !== 3}>
+          <div>
+            <small>{m.year}</small>
+            <h4>{m.title}</h4>
+            <p>{m.text}</p>
+            <button data-open="meetings" class="line">
+              Recorrer los encuentros ↗
+            </button>
+          </div>
+          <button
+            class="evidence"
+            data-next-year
+            aria-label="Avanzar al siguiente año"
+          >
+            <img loading="lazy" src={media(m.image)} alt={m.title} />
+            <Arrow />
+          </button>
+        </div>
+      ))}
+    </div>
+    <div data-field hidden>
+      <small>Pregrado en curso</small>
+      <h4>Física en la UNT</h4>
+      <p>
+        Estudio en la Escuela Profesional de Física de la Universidad Nacional
+        de Trujillo, Perú.
+      </p>
+      <p>
+        Entre diciembre de 2025 y abril de 2026 cursé y aprobé Introducción a la
+        Información Cuántica. El curso comprendió 80 horas académicas y cinco
+        créditos.
+      </p>
+      <button class="line" data-go="4">
+        Ver acreditaciones ↗
+      </button>
+      {local && (
+        <button class="line secondary" data-open="resume">
+          Consultar CV privado ↗
+        </button>
+      )}
+    </div>
+    <div data-field hidden>
+      <small>Investigación y docencia</small>
+      <h4>GRACOCC</h4>
+      <p>
+        Desde 2026 soy integrante del grupo de Gravitación, Cosmología, Campos y
+        Cuerdas de la UNT. También doy tutorías de ciencias y apoyo académico en
+        matemáticas.
+      </p>
+      <p>
+        Uso Python y MATLAB para simulaciones y ecuaciones diferenciales,
+        Mathematica para cálculo simbólico, OriginPro para análisis de datos y
+        LaTeX para documentación científica.
+      </p>
+      <button data-go="0" class="line">
+        Ver trayectoria ↗
+      </button>
+    </div>
+    <div data-field hidden>
+      <div class="conferenceStrip">
+        {meetings.map((m, i) => (
+          <button data-open="meetings" data-congress={i}>
+            <img src={m.url} alt="" loading="lazy" />
+            <span>{m.label}</span>
+          </button>
+        ))}
+      </div>
+      <p>
+        Carteles y memoria visual de la comunidad. Las funciones que desempeñé
+        se detallan en Certificados.
+      </p>
+    </div>
+    <div data-field hidden>
+      <small>12 acreditaciones en 6 actividades</small>
+      {credentials.map(([year, name, info, roles]) => (
+        <details>
+          <summary>
+            <span>{year}</span>
+            {name}
+            <b>+</b>
+          </summary>
+          <p>{info}</p>
+          <div class="roles">
+            {roles.map(([role, num]) =>
+              local ? (
+                <button class="line" data-open={"proof" + num}>
+                  {role} ↗
+                </button>
+              ) : (
+                <span>{role}</span>
+              ),
+            )}
+          </div>
+        </details>
+      ))}
+      <p class="fine">Los documentos con firmas se conservan en privado.</p>
+    </div>
+    <div data-field hidden>
+      <small>Coautoría — Manuscrito enviado</small>
+      <h4>Singularidades futuras y energía oscura</h4>
+      <p>Título original</p>
+      <cite>
+        Future Singularities in Interacting Ricci-Type Holographic Dark Energy
+      </cite>
+      <p>El manuscrito está pendiente de decisión editorial según mi CV.</p>
+      <button class="line" data-go="6">
+        Explorar mis intereses ↗
+      </button>
+    </div>
+    <div data-field hidden>
+      <div class="questions">
+        {questions.map(([title], i) => (
+          <button data-question={i} aria-pressed={!i}>
+            {title}
+          </button>
+        ))}
+      </div>
+      {questions.map(([, question, topic], i) => (
+        <div class="question" hidden={!!i}>
+          <h4>{question}</h4>
+          <small>{topic}</small>
+        </div>
+      ))}
+      <p>
+        Estas son las preguntas que guían mis lecturas. También me interesa la
+        relación entre la organización de la materia y la emergencia de la
+        conciencia.
+      </p>
+    </div>
+  </div>
+</dialog>
+<Reader
+  id="meetings"
+  title="Congresos y encuentros"
+  label="Memoria visual"
+  caption="Una selección de carteles y momentos de la comunidad de Física."
+  urls={meetings.map((m) => m.url)}
+  labels={meetings.map((m) => m.label)}
+/>
+{local && (
+  <Reader
+    id="resume"
+    title="Currículum académico"
+    label="Revisión privada"
+    caption="Formación y trayectoria"
+    urls={[privateFile("d48-1"), privateFile("d48-2")]}
+  />
+)}
+{local &&
+  credentials.flatMap(([year, name, info, roles]) =>
+    roles.map(([role, n]) => (
+      <Reader
+        id={"proof" + n}
+        title={name}
+        caption={info}
+        label={year + " — " + role}
+        urls={Array.from({ length: n === 65 ? 1 : 2 }, (_, j) =>
+          privateFile("d" + n + "-" + (j + 1)),
+        )}
+      />
+    )),
+  )}

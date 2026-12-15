@@ -22,29 +22,4 @@ export function book(id: number) {
         : media(existing.includes(n) ? prefix + n : key);
     });
 }
-export const events = [
-  ["2023", "I Congreso Trujillano de Gravitación y Cosmología", "p42"],
-  ["2024", "International Joint Meeting on Cosmology and Gravitation", "p43"],
-  ["2025", "Quantum Week UNT", "quantum25"],
-  [
-    "2025",
-    "2nd International Joint Meeting on Cosmology and Gravitation",
-    "p39",
-  ],
-  ...(local ? [["2025", "2nd IJMCG — Lima", "p41"]] : []),
-  ["2025 — 2026", "Introducción a la Información Cuántica", "p44"],
-  ["2026", "Quantum Week UNT", "quantum"],
-  ["2026", "Coloquios de Física UNT", "p40"],
-].map(([date, title, key]) => ({
-  date,
-  title,
-  url: key === "p41" ? privateFile(key) : media(key),
-}));
-export const photos = [
-  { key: "retrato", es: "Retrato profesional", en: "Professional portrait" },
-  { key: "p52", es: "Luz de la tarde", en: "Afternoon light" },
-  { key: "p51", es: "La ciudad de noche", en: "City at night" },
-  { key: "p53", es: "Retrato académico", en: "Academic portrait" },
-];
-export const signed = [72, 68, 69, 74, 70, 71, 67, 65, 75, 66, 73, 64];
 

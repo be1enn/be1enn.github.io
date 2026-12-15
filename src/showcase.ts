@@ -87,6 +87,8 @@ export function setupShowcase() {
         live.hidden = !site.url;
         wave.hidden = !!site.url;
         zoom.hidden = !site.url;
+        document.querySelector("form")!.hidden = !!site.url;
+        document.getElementById("log")!.hidden = !!site.url;
         if (site.url) {
           frame.dataset.url = site.url;
           frame.title = site.name;
@@ -106,18 +108,12 @@ export function setupShowcase() {
         fit();
       }),
   );
-  const en = document.documentElement.lang === "en";
+
   zoom.onclick = () => {
     large = !large;
     document.body.classList.toggle("viewing", large);
     zoom.setAttribute("aria-expanded", String(large));
-    zoom.ariaLabel = large
-      ? en
-        ? "Close preview"
-        : "Cerrar vista"
-      : en
-        ? "Expand view"
-        : "Ampliar vista";
+    zoom.ariaLabel = large ? "Cerrar vista" : "Ampliar vista";
     zoom.textContent = large ? "×" : "⤢";
     document
       .querySelectorAll<HTMLElement>(

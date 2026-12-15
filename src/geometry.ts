@@ -4,7 +4,7 @@ export function build(scene: T.Scene) {
   const knot = new T.Mesh(
     new T.TorusKnotGeometry(1.46, 0.42, 96, 9, 2, 3),
     new T.MeshBasicMaterial({
-      color: 0x59ffbc,
+      color: 0xa3b8a0,
       wireframe: true,
       transparent: true,
       depthWrite: false,
@@ -23,10 +23,10 @@ export function build(scene: T.Scene) {
       depthWrite: false,
     }),
   );
-  const rings = [0xff3929, 0x14ffad, 0x62ceff].map(
+  const rings = [0xc86171, 0x74967c, 0xa5ddf2].map(
     (color) =>
       new T.Mesh(
-        new T.TorusGeometry(1.13, 0.009, 8, 112),
+        new T.TorusGeometry(1.13, 0.006, 8, 112),
         new T.MeshStandardMaterial({
           color,
           emissive: color,
@@ -46,7 +46,7 @@ export function build(scene: T.Scene) {
     update(p: number, t: number, a: number) {
       const x = a > 0.95 ? a * 1.03 : 0;
       knot.visible = p < 3;
-      knot.material.opacity = (a < 1 ? 0.045 : 0.09) * weight(p, 2);
+      knot.material.opacity = (a < 1 ? 0.026 : 0.046) * weight(p, 2);
       knot.position.set(x, -0.1, -0.7);
       knot.rotation.set(t * 0.14, p * 2.8, t * 0.11);
       sheet.visible = p > 2 && p < 4;
