@@ -1,4 +1,4 @@
-import { media, privateFile, local } from "./collection";
+import { media } from "./collection";
 export const credentials = [
   [
     "2023",
@@ -68,7 +68,7 @@ export const moments = [
     year: "2025",
     title: "De Trujillo a Lima",
     text: "Fui ponente y organizadora en la Semana Cuántica de la UNT. En octubre participé en la organización del segundo encuentro de cosmología y gravitación en la PUCP.",
-    image: "p39",
+    image: "p41",
   },
   {
     year: "2026",
@@ -82,14 +82,14 @@ export const meetings = [
   ["2024", "I Encuentro Internacional de Cosmología y Gravitación", "p43"],
   ["2025", "Semana Cuántica UNT", "quantum25"],
   ["2025", "II Encuentro Internacional de Cosmología y Gravitación", "p39"],
-  ...(local ? [["2025", "Fotografía del encuentro en Lima", "p41"]] : []),
+  ["2025", "Foto grupal del 2IJMCG en la PUCP, Lima", "p41"],
   ["2025 — 2026", "Introducción a la Información Cuántica", "p44"],
   ["2026", "Semana Cuántica UNT", "quantum"],
   ["2026", "Coloquios de Física UNT", "p40"],
   ["2026", "Concurso de pósteres de Física", "posters"],
 ].map(([year, name, key]) => ({
   label: year + " — " + name,
-  url: key === "p41" ? privateFile(key) : media(key),
+  url: media(key),
 }));
 export const questions = [
   [

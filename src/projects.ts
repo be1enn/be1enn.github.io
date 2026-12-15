@@ -79,12 +79,13 @@ export const projects = [
     type: "Proyectos conceptuales",
     tint: "#4a1824",
     intro:
-      "Dos ejercicios de composición. En el recetario, los márgenes marcan las pausas de la preparación. En el cartel, una onda de color guía la mirada.",
-    cover: "receta",
-    side: ["computacion", "pasos"],
+      "En el cartel de información cuántica, la órbita enmarca una galaxia. En el de física computacional, una onda de color guía la mirada. El recetario explora el ritmo de la página impresa.",
+    cover: "p44",
+    side: ["computacion", "receta"],
     groups: [
-      series("Recetario", art("receta", "pasos")),
+      series("Información cuántica", art("p44")),
       series("Física computacional", art("computacion")),
+      series("Recetario", art("receta", "pasos")),
     ],
   },
 ];
