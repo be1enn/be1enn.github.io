@@ -1,0 +1,240 @@
+.catalogLink {
+  margin-top: 22px;
+}
+.secondary,
+.story {
+  margin-inline-start: 20px;
+}
+#ana .story {
+  margin: 0 18px 0 0;
+}
+.catalogBody {
+  padding: 10vh 8vw;
+}
+.mosaic {
+  columns: 4 220px;
+  column-gap: 3vw;
+  margin-top: 6vh;
+}
+.mosaic button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  break-inside: avoid;
+  margin-bottom: 36px;
+}
+.mosaic img {
+  width: 100%;
+  display: block;
+  transition: transform 0.45s;
+}
+.mosaic button:hover img {
+  transform: translateY(-5px);
+}
+.mosaic span {
+  display: block;
+  margin-top: 10px;
+}
+.mosaic sup {
+  color: var(--gold);
+  margin-left: 6px;
+}
+.reader {
+  background: radial-gradient(ellipse at 18% 46%, #1c2225, #06090a 65%);
+}
+.reader article {
+  gap: 5vw;
+  padding-inline: 5vw;
+}
+.reader .plate {
+  width: 51vw;
+  flex: none;
+  text-align: center;
+}
+.plate img {
+  max-width: 100%;
+  max-height: 70svh;
+  object-fit: contain;
+  box-shadow: 0 26px 60px #0005;
+  cursor: zoom-in;
+}
+.reader .legend {
+  min-width: 0;
+  max-width: 35vw;
+}
+.reader h3,
+.reader[id^="piece"] h3 {
+  font-size: clamp(38px, 4.2vw, 78px);
+  overflow-wrap: anywhere;
+}
+.turn,
+.strip,
+.photoList {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.turn {
+  margin-top: 25px;
+  justify-content: center;
+}
+.turn output {
+  font: 12px "DM Sans";
+  letter-spacing: 0.16em;
+}
+.strip,
+.photoList {
+  position: relative;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #e7c99d88 transparent;
+  margin: 22px 0;
+  padding: 5px 3px 13px;
+  gap: 10px;
+}
+.strip button,
+.photoList button {
+  flex: none;
+  opacity: 0.62;
+}
+.strip button:hover,
+.strip [aria-pressed="true"],
+.photoList [aria-pressed="true"],
+.photoList button:hover {
+  opacity: 1;
+}
+.strip [aria-pressed="true"] img,
+.photoList [aria-pressed="true"] img {
+  outline: 1px solid var(--gold);
+  outline-offset: 2px;
+}
+.strip img {
+  height: 66px;
+  width: 78px;
+  object-fit: contain;
+  background: #13181c;
+  display: block;
+  margin-bottom: 7px;
+}
+.strip span {
+  font-size: 11px;
+  letter-spacing: 0.13em;
+}
+.frameLabel {
+  color: var(--gold);
+}
+.cvLink {
+  margin: 0 0 24px;
+}
+#archive .timeline .line {
+  margin-bottom: 20px;
+}
+#portraits {
+  background:
+    radial-gradient(ellipse at 25% 36%, #4b1918, transparent 55%), #070b0c;
+}
+#portraits .portraitPlate {
+  width: min(36vw, 46vh);
+  flex: none;
+}
+.heroPortrait {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: contain;
+}
+.photoList {
+  justify-content: center;
+  margin: 12px 0 0;
+}
+.photoList img {
+  display: block;
+  width: clamp(36px, 4vw, 62px);
+  aspect-ratio: 3/4;
+  object-fit: contain;
+}
+.voice {
+  font: 500 clamp(25px, 2.35vw, 44px)/1.13 var(--serif);
+  max-width: 30ch;
+}
+#portraits .turn {
+  justify-content: start;
+}
+@media (max-width: 800px) {
+  .catalogLink {
+    margin-top: 8px;
+  }
+  .mosaic {
+    columns: 2;
+    column-gap: 16px;
+  }
+  .mosaic span {
+    font-size: 12px;
+  }
+  .reader .legend,
+  .reader .plate {
+    width: 100%;
+    max-width: 100%;
+  }
+  .reader article {
+    padding: 85px 7vw 48px;
+    gap: 22px;
+  }
+  .plate img {
+    max-height: 39svh;
+  }
+  .reader h3,
+  .reader[id^="piece"] h3 {
+    margin: 14px 0;
+    font-size: 36px;
+  }
+  .reader p {
+    font-size: 14px;
+    margin: 10px 0;
+  }
+  .turn {
+    margin-top: 14px;
+  }
+  .strip {
+    margin: 14px 0;
+  }
+  .strip img {
+    height: 54px;
+    width: 62px;
+  }
+  #portraits .portraitPlate {
+    width: min(58vw, 31svh);
+  }
+  #portraits article {
+    padding: 82px 7vw 32px;
+    gap: 16px;
+  }
+  #portraits h3 {
+    font-size: 36px;
+    margin: 10px 0;
+  }
+  .voice {
+    margin: 8px 0;
+    font-size: 23px;
+  }
+  #ana a[href="#inicio"] {
+    display: block;
+    width: max-content;
+    margin: 6px 0;
+  }
+  #ana .story,
+  .secondary {
+    margin-inline: 0 12px;
+  }
+  #fisica .line {
+    margin-right: 12px;
+  }
+}
+@media (max-height: 760px) and (max-width: 800px) {
+  #arte .wall img {
+    height: 34svh;
+  }
+  #arte {
+    gap: 8px;
+  }
+}

@@ -1,0 +1,135 @@
+---
+import "@fontsource/cormorant-garamond/latin-500.css";
+import "@fontsource/cormorant-garamond/latin-500-italic.css";
+import "@fontsource/dm-sans/latin-500.css";
+import "../film.css";
+import Acts from "./Acts.astro";
+import "../acts.css";
+const { en } = Astro.props;
+const t = (a: string, b: string) => (en ? b : a);
+const names = en
+  ? ["Prologue", "Design", "Development", "Physics", "About me"]
+  : ["Prólogo", "Diseño", "Desarrollo", "Física", "Sobre mí"];
+const ids = ["inicio", "arte", "codigo", "fisica", "ana"];
+---
+
+<!doctype html>
+<html lang={en ? "en" : "es"}>
+  <head>
+    <link rel="icon" href="/media/br.webp" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Belén Rengifo — {names.slice(1,4).join(' — ')}</title>
+    <meta
+      name="description"
+      content={t(
+        "Portafolio de Belén Rengifo, estudiante de Física, diseñadora gráfica y creadora digital.",
+        "Portfolio of Belén Rengifo, physics student, graphic designer and digital creator.",
+      )}
+    />
+    <link rel="preload" href="/materia.webp" as="image" />
+  </head>
+  <body>
+    <div id="sky"></div>
+    <div id="colors">
+      <div id="wash"></div>
+      <div id="tint"></div>
+      <div id="blue"></div>
+    </div>
+
+    <canvas aria-hidden="true"></canvas>
+    <header>
+      <a href="#inicio" aria-label={"Belén Rengifo — " + names[0]} class="logo">
+        <img src="/media/br.webp" alt="" width="60" height="60" />
+      </a>
+      <nav id="chapters">
+        {names.slice(1).map((name, i) => (
+          <a href={"#" + ids[i + 1]}>{name}</a>
+        ))}
+      </nav>
+      <div class="tools">
+        <button
+          id="sound"
+          aria-label={t("Sonido ambiental", "Ambient audio")}
+          aria-pressed="false"
+        >
+          {[6, 13, 20, 10, 16, 8, 4].map((h) => (
+            <i style={"height:" + h + "px"}></i>
+          ))}
+        </button>
+        <a
+          id="lang"
+          aria-label={en ? "ES / EN — Español" : "ES / EN — English"}
+          href={en ? "/" : "/en"}
+        >
+          <span class:list={{ on: !en }}>ES</span> /{" "}
+          <span class:list={{ on: en }}>EN</span>
+        </a>
+        <button id="full" aria-label={t("Pantalla completa", "Fullscreen")}>
+          <svg width="20" height="20" viewBox="0 0 20 20">
+            <path
+              stroke="currentColor"
+              fill="none"
+              stroke-width="1.5"
+              d="M2 7V2H7 M13 2H18V7 M18 13V18H13 M7 18H2V13"
+            />
+          </svg>
+        </button>
+        <button
+          id="menu"
+          aria-controls="chapters"
+          aria-expanded="false"
+          aria-label={t("Menú", "Menu")}
+        >
+          ☰
+        </button>
+      </div>
+    </header>
+    <main>
+      <section id="inicio">
+        <div class="copy">
+          <small>
+            {" "}
+            <b>✦</b> {names[0]} <u></u> The Awakening
+          </small>
+          <h1>
+            <span>Belén</span>
+            <em>Rengifo</em>
+          </h1>
+          <div class="disc">
+            {names.slice(1, 4).map((n, i) => (
+              <a href={"#" + ids[i + 1]}>{n}</a>
+            ))}
+          </div>
+          <a class="explore" href="#arte">
+            <span>↓</span>
+            {t("Explorar", "Explore")}
+          </a>
+        </div>
+      </section>
+      <Acts en={en} />
+    </main>
+    <footer>
+      <div class="counter">
+        <strong>00</strong>
+        <div>
+          <i></i>
+        </div>
+        04
+      </div>
+      <div class="steps">
+        {ids.map((id, i) => (
+          <a href={"#" + id} aria-label={names[i]}></a>
+        ))}
+      </div>
+      <button
+        id="motion"
+        aria-label={t("Pausar movimiento", "Pause motion")}
+        aria-pressed="false"
+      >
+        Ⅱ
+      </button>
+    </footer>
+    <script src="../film.ts"></script>
+  </body>
+</html>

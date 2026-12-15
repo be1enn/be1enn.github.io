@@ -1,0 +1,96 @@
+---
+interface Props {
+  id: string;
+  title: string;
+
+  caption: string;
+  label: string;
+  urls: string[];
+  en: boolean;
+  alt?: string;
+  labels?: string[];
+}
+const { id, title, caption, label, urls, en, alt, labels } = Astro.props;
+const t = (es: string, english: string) => (en ? english : es);
+---
+
+<dialog id={id} class="reader">
+  <button class="close" aria-label={t("Cerrar", "Close")}>
+    ×
+  </button>
+  <article>
+    <div class="plate">
+      <a
+        class="original"
+        href={urls[0]}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={t("Ampliar", "Enlarge")}
+      >
+        <img
+          src={urls[0]}
+          alt={alt ?? labels?.[0] ?? title}
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
+      {urls.length > 1 && (
+        <div class="turn">
+          <button
+            class="round"
+            data-turn="-1"
+            aria-label={t("Anterior", "Previous")}
+          >
+            ←
+          </button>
+          <output>01 / {String(urls.length).padStart(2, "0")}</output>
+          <button
+            class="round"
+            data-turn="1"
+            aria-label={t("Siguiente", "Next")}
+          >
+            →
+          </button>
+        </div>
+      )}
+    </div>
+    <div class="legend">
+      <small>{label}</small>
+      <h3>{title}</h3>
+      <p>{caption}</p>
+      {labels && (
+        <p class="frameLabel" aria-live="polite">
+          {labels[0]}
+        </p>
+      )}
+      {urls.length > 1 && (
+        <div class="strip">
+          {urls.map((url, j) => (
+            <button
+              data-page={url}
+              data-label={labels?.[j]}
+              aria-pressed={j === 0}
+              aria-label={labels?.[j] ?? t("Página ", "Page ") + (j + 1)}
+            >
+              <img
+                loading="lazy"
+                decoding="async"
+                src={url.replace(/([^/]+)$/, "thumbs/$1")}
+                alt=""
+              />
+              <span>{String(j + 1).padStart(2, "0")}</span>
+            </button>
+          ))}
+        </div>
+      )}
+      <a
+        class="line original"
+        href={urls[0]}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {t("Ampliar imagen", "Enlarge image")} ↗
+      </a>
+    </div>
+  </article>
+</dialog>
